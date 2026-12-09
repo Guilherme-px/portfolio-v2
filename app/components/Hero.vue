@@ -16,6 +16,10 @@
 
         <div class="absolute inset-0 bg-black/65 z-0" />
 
+        <div class="absolute z-20 right-[5%] top-[5%]">
+            <LanguageSwitcher />
+        </div>
+
         <div class="relative z-10 flex flex-col items-center justify-center">
             <NuxtImg
                 src="/imgs/js.png"
@@ -36,7 +40,7 @@
             <div
                 class="!mb-[clamp(1.5rem,4vw,3rem)] bg-yellow-400 text-black !px-4 !py-[0.4rem] !font-bold rotate-[-5deg]"
             >
-                Dev Fullstack
+                {{ t("hero.badge") }}
             </div>
 
             <h1 class="leading-none">
@@ -49,49 +53,57 @@
                 >
             </h1>
 
-            <p
+            <i18n-t
+                keypath="hero.tagline"
+                tag="p"
                 class="!mt-6 !px-4 !py-[0.6rem] !border-2 !border-white bg-black/70 tracking-[2px] max-w-[600px] rotate-[-1deg]"
             >
-                Criando arte
-                <span class="text-green-500 font-bold">através</span>
-                do
-                <span class="text-blue-500 font-bold">código</span>
-            </p>
+                <template #atraves>
+                    <span class="text-green-500 font-bold">{{
+                        t("hero.taglineThrough")
+                    }}</span>
+                </template>
+                <template #codigo>
+                    <span class="text-blue-500 font-bold">{{
+                        t("hero.taglineCode")
+                    }}</span>
+                </template>
+            </i18n-t>
 
             <div
-                class="!mt-[clamp(2rem,5vw,3rem)] !mb-[30px] flex flex-wrap justify-center gap-4 max-w-[900px] max-sm:flex-col max-sm:items-center w-full"
+                class="!mt-[clamp(2rem,5vw,3rem)] !mb-[30px] flex flex-wrap justify-center items-center gap-4 max-w-[900px] max-sm:flex-col max-sm:items-center w-full"
             >
                 <UButton
                     size="md"
-                    class="!px-6 !py-[0.9rem] !rounded-none !font-bold tracking-[1px] !border-2 !border-black min-w-[180px] !bg-orange-500 !text-black hover:!translate-x-[-3px] hover:!translate-y-[-3px] hover:!shadow-[4px_4px_0_#000] !transition-[transform,box-shadow] !duration-150"
+                    class="!px-6 !py-[0.9rem] !rounded-none !font-bold tracking-[1px] !justify-center !border-2 !border-black min-w-[180px] !bg-orange-500 !text-black hover:!translate-x-[-3px] hover:!translate-y-[-3px] hover:!shadow-[4px_4px_0_#000] !transition-[transform,box-shadow] !duration-150"
                     @click="scrollTo('projects')"
                 >
-                    MEUS PROJETOS
+                    {{ t("hero.nav.projects") }}
                 </UButton>
 
                 <UButton
                     size="md"
-                    class="!px-6 !py-[0.9rem] !rounded-none !font-bold tracking-[1px] !border-2 !border-black min-w-[180px] !bg-white !text-black hover:!translate-x-[-3px] hover:!translate-y-[-3px] hover:!shadow-[4px_4px_0_#000] !transition-[transform,box-shadow] !duration-150"
+                    class="!px-6 !py-[0.9rem] !rounded-none !font-bold tracking-[1px] !justify-center !border-2 !border-black min-w-[180px] !bg-white !text-black hover:!translate-x-[-3px] hover:!translate-y-[-3px] hover:!shadow-[4px_4px_0_#000] !transition-[transform,box-shadow] !duration-150"
                     @click="scrollTo('about')"
                 >
-                    QUEM SOU EU?
+                    {{ t("hero.nav.about") }}
                 </UButton>
 
                 <UButton
                     size="md"
-                    class="!px-6 !py-[0.9rem] !rounded-none !font-bold tracking-[1px] !border-2 !border-black min-w-[180px] !bg-yellow-400 !text-black hover:!translate-x-[-3px] hover:!translate-y-[-3px] hover:!shadow-[4px_4px_0_#000] !transition-[transform,box-shadow] !duration-150"
+                    class="!px-6 !py-[0.9rem] !rounded-none !font-bold tracking-[1px] !justify-center !border-2 !border-black min-w-[180px] !bg-yellow-400 !text-black hover:!translate-x-[-3px] hover:!translate-y-[-3px] hover:!shadow-[4px_4px_0_#000] !transition-[transform,box-shadow] !duration-150"
                     @click="scrollTo('skills')"
                 >
-                    MINHAS SKILLS
+                    {{ t("hero.nav.skills") }}
                 </UButton>
 
                 <UButton
                     size="md"
                     trailing-icon="i-lucide-download"
-                    class="!px-6 !py-[0.9rem] !rounded-none !font-bold tracking-[1px] !border-2 !border-black min-w-[180px] !bg-blue-500 !text-black hover:!translate-x-[-3px] hover:!translate-y-[-3px] hover:!shadow-[4px_4px_0_#000] !transition-[transform,box-shadow] !duration-150"
+                    class="!px-6 !py-[0.9rem] !rounded-none !font-bold tracking-[1px] !justify-center !border-2 !border-black min-w-[180px] !bg-blue-500 !text-black hover:!translate-x-[-3px] hover:!translate-y-[-3px] hover:!shadow-[4px_4px_0_#000] !transition-[transform,box-shadow] !duration-150"
                     @click="downloadCv"
                 >
-                    CURRÍCULO
+                    {{ t("hero.nav.cv") }}
                 </UButton>
             </div>
         </div>
@@ -107,6 +119,8 @@
 
 <script setup lang="ts">
 import { useScrollTo } from "~/composables/useScrollTo";
+
+const { t } = useI18n();
 
 const { scrollTo } = useScrollTo();
 
