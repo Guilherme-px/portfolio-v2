@@ -1,0 +1,116 @@
+{
+    "meta": {
+        "title": "Guilherme Augusto — Fullstack Developer",
+        "description": "Portfólio com projetos em Nuxt/Vue, TypeScript e foco em performance, UI e DX."
+    },
+    "hero": {
+        "badge": "Dev Fullstack",
+        "tagline": "Criando arte {atraves} do {codigo}",
+        "taglineThrough": "através",
+        "taglineCode": "código",
+        "nav": {
+            "projects": "MEUS PROJETOS",
+            "about": "QUEM SOU EU?",
+            "skills": "MINHAS SKILLS",
+            "cv": "CURRÍCULO"
+        }
+    },
+    "about": {
+        "title": "SOBRE",
+        "titleAccent": "MIM",
+        "paragraph1": "Sou um desenvolvedor {fullstack} formado em Análise e Desenvolvimento de Sistemas pela {unipar}. Desde 2021 desenvolvo aplicações modernas com foco na {js}, atuando do frontend ao backend com atenção a arquitetura, segurança e performance.",
+        "paragraph2": "Trabalho na construção de interfaces escaláveis e APIs robustas, aplicando boas práticas, testes automatizados e organização de código para garantir qualidade do desenvolvimento até a entrega.",
+        "highlightStack": "stack JavaScript",
+        "comment": "// Código limpo, arquitetura bem pensada e soluções prontas para escalar.",
+        "cards": {
+            "arch": "ARQUITETURA & ESCALABILIDADE",
+            "backend": "BACKEND & APIs",
+            "cloud": "CLOUD & DEVOPS",
+            "testing": "TESTES & QUALIDADE"
+        }
+    },
+    "projects": {
+        "titleTop": "Meus",
+        "titleAccent": "Projetos",
+        "schedify": {
+            "title": "SCHEDIFY",
+            "description": "Plataforma SaaS multi-tenant para gestão de estabelecimentos de estética.",
+            "gallery": {
+                "architecture": {
+                    "title": "Arquitetura do Sistema",
+                    "description": "O Schedify é dividido em 4 pilares. A landing page capta e cobra via Stripe. A API gerencia o banco de dados isolado (multi-tenant). O Admin gerencia e o Marketplace permite o agendamento pelo cliente final."
+                },
+                "api": {
+                    "title": "API & Documentação",
+                    "description": "Core do sistema construído com Clean Architecture e DDD. API REST Serverless (AWS Lambda via Express) responsável por gerenciar o banco MongoDB (Prisma ORM) multi-tenant. Conta com middlewares de segurança (Helmet, Rate Limiting), validações (Celebrate), upload de imagens (S3), envio de e-mails (SES), integração Google Maps e webhooks de pagamento do Stripe. Cobertura de testes unitários e de integração com Jest."
+                },
+                "landing": {
+                    "title": "Landing Page",
+                    "description": "Landing page focada em conversão, com seções de benefícios, planos e CTA. Integração de pagamento com Stripe e validações de formulário. Layout responsivo, otimizado para performance e SEO para melhor indexação."
+                },
+                "admin": {
+                    "title": "Painel Administrativo",
+                    "description": "Projeto B2B para gestão de agendamentos de serviços no ramo de estética com cadastro de funcionários, grupos de permissões, controle de caixa, comandas de serviços e gestão financeira, funcionalidades baseadas no tier do plano de assinatura via Stripe."
+                },
+                "marketplace": {
+                    "title": "Marketplace",
+                    "description": "Projeto B2C para que usuários possam agendar serviços com empresas próximas à sua localização, favoritar seus lugares preferidos, escolher dia e horário para agendamento e optar por realizar o pagamento de forma online ou presencial, conforme definido pelas empresas que utilizam o serviço."
+                }
+            }
+        },
+        "petclinix": {
+            "title": "PETCLINIX",
+            "description": "Plataforma SaaS multi-tenant para gestão de clínicas veterinárias. Foco em arquitetura modular, DDD, Clean Architecture e CQRS.",
+            "gallery": {
+                "architecture": {
+                    "title": "Arquitetura do Sistema",
+                    "description": "Backend construído como um Monólito Modular usando Clean Architecture, DDD e CQRS. Os módulos (Identity, Billing, Pets, Catalog, Appointments) possuem regras de domínio e infraestrutura isoladas, comunicando-se de forma desacoplada. Inclui autenticação JWT com Refresh Tokens, RBAC, operações atômicas com Unit of Work, Idempotência de Webhooks, Concorrência Otimista (RowVersion), e integridade referencial inter-módulos. Tudo blindado por testes unitários e E2E (Testcontainers/Docker)."
+                },
+                "api": {
+                    "title": "API & Documentação",
+                    "description": "API REST construída com .NET 10 e Entity Framework Core 9. Validação de domínio com FluentValidation, controle de multi-tenancy via ClinicId, e integração completa com Stripe (Checkout, Webhooks Idempotentes, Billing Portal). Segurança com JWT, Refresh Tokens e Rate Limiting. O deploy foi feito via Docker no Render, com migrations automáticas no startup."
+                },
+                "admin": {
+                    "title": "Painel Administrativo",
+                    "description": "Interface SPA para gestão de clínicas veterinárias (SaaS multi-tenant). Construída com Vue 3, TypeScript e Quasar UI. Implementa uma arquitetura em camadas (Domain, Application, Infrastructure) com Injeção de Dependência e inversão de controle no frontend. Possui gerenciamento de estado reativo com Pinia, interceptadores Axios para renovação transparente de tokens JWT, Router Guards para segurança de rotas, UI responsiva (Mobile First) e testes unitários com Vitest."
+                }
+            }
+        },
+        "textConvert": {
+            "title": "CONVERSOR DE TEXTO",
+            "description": "Conversor de texto para transformar conteúdos em diferentes formatos e facilitar tarefas do dia a dia.",
+            "details": "Ferramenta para converter e padronizar textos (cases, slug, limpeza e formatação). UI simples e rápida, com ações de copiar e feedback visual. Cobertura com testes unitários, e2e e pipeline de CI/CD."
+        },
+        "coffeeAube": {
+            "title": "CAFÉ AUBE — LANDING PAGE",
+            "description": "Landing page de uma cafeteria fictícia de Montréal com 100% de cobertura de testes.",
+            "details": "Landing page SSG com Nuxt 4 e Nuxt UI: carrossel com autoplay e swipe, animações de reveal, fuso horário real de Montréal calculado no cliente e scrollspy. Todo o conteúdo vive em um único arquivo de configuração, e cada componente tem testes com Vitest em dois projetos (unit e nuxt), com thresholds de 100% de cobertura forçando qualquer código novo a nascer testado."
+        },
+        "burgerPage": {
+            "title": "LANDING PAGE",
+            "description": "Projeto pessoal desenvolvido para praticar Vue.js 3. Trata-se de uma landing page para divulgação de uma hamburgueria, com seção de localização e cardápio com preços.",
+            "details": "Landing page em Vue 3 com foco em layout, responsividade e organização de seções. Inclui cardápio com preços e informações de localização."
+        }
+    },
+    "tags": {
+        "ARQUITETURA": "ARQUITETURA"
+    },
+    "skills": {
+        "title": "MINHAS",
+        "titleAccent": "SKILLS"
+    },
+    "footer": {
+        "cta1": "VAMOS",
+        "ctaAccent": "CRIAR",
+        "cta2": "ALGO INCRÍVEL?",
+        "madeWith": "FEITO COM ❤️ & NUXT"
+    },
+    "modal": {
+        "expand": "Expandir",
+        "noDescription": "Sem descrição detalhada ainda.",
+        "visitSite": "ACESSAR SITE",
+        "visitApi": "ACESSAR API",
+        "closeImage": "Fechar imagem",
+        "projectImage": "Imagem do projeto"
+    }
+}

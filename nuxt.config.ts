@@ -17,6 +17,7 @@ export default defineNuxtConfig({
         "@nuxt/icon",
         "@nuxt/image",
         "@nuxtjs/seo",
+        "@nuxtjs/i18n",
     ],
     css: ["~/assets/css/main.css", "devicon/devicon.min.css"],
     ssr: true,
@@ -41,6 +42,28 @@ export default defineNuxtConfig({
             emailBody: process.env.NUXT_PUBLIC_EMAIL_BODY ?? "",
             github: githubUrl,
             siteUrl,
+        },
+    },
+
+    i18n: {
+        baseUrl: siteUrl,
+        defaultLocale: "pt",
+        strategy: "prefix_except_default",
+        vueI18n: "./i18n.config.ts",
+        locales: [
+            {
+                code: "pt",
+                language: "pt-BR",
+                name: "Português",
+                file: "pt.json",
+            },
+            { code: "en", language: "en-US", name: "English", file: "en.json" },
+        ],
+        detectBrowserLanguage: {
+            useCookie: true,
+            cookieKey: "i18n_redirected",
+            redirectOn: "root",
+            fallbackLocale: "pt",
         },
     },
 
