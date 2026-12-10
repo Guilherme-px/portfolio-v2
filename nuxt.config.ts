@@ -91,7 +91,7 @@ export default defineNuxtConfig({
 
     nitro: {
         externals: {
-            inline: ["@unhead/vue", "unhead"],
+            inline: ["vue-router"],
         },
     },
 });
