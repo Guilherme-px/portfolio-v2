@@ -5,11 +5,11 @@
                 <h2
                     class="!text-5xl md:!text-6xl !font-extrabold !leading-tight"
                 >
-                    <span class="text-white">MINHAS</span>
+                    <span class="text-white">{{ t("skills.title") }}</span>
                     <span
                         class="bg-gradient-to-r from-[#ffd600] to-[#ff9800] bg-clip-text text-transparent"
                     >
-                        SKILLS
+                        {{ t("skills.titleAccent") }}
                     </span>
                 </h2>
                 <div class="!h-[6px] !w-full !bg-[#ff3b3b]" />
@@ -90,6 +90,8 @@
 <script setup lang="ts">
 import { onMounted } from "vue";
 import { rawSkills } from "@/utils/iconsList";
+
+const { t } = useI18n();
 
 function pickFg(hex: string) {
     const h = hex.replace("#", "");

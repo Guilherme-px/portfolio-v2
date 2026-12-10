@@ -15,8 +15,10 @@
                 <div
                     class="relative inline-flex items-center gap-2 !border-[3px] !border-[rgb(255,77,77)] !bg-[#111] !text-white !px-[1.6rem] !py-[0.7rem] !-rotate-2 !shadow-[6px_6px_0_#000] !text-[2.5rem] !font-black max-lg:!text-[2rem] max-md:!text-[1.6rem] max-md:!px-[1.2rem] max-md:!py-[0.6rem] max-[480px]:!text-[1.3rem] max-[480px]:text-center"
                 >
-                    <span>SOBRE</span>
-                    <span class="!text-[#ff3c3c]">MIM</span>
+                    <span>{{ t("about.title") }}</span>
+                    <span class="!text-[#ff3c3c]">{{
+                        t("about.titleAccent")
+                    }}</span>
                 </div>
             </div>
         </div>
@@ -34,27 +36,30 @@
                     class="absolute !top-[-10px] !right-[-12px] !w-5 !h-5 !rounded-full !border-2 !border-black !bg-[#ff5252]"
                 />
 
-                <p class="!text-[1.1rem] !leading-[1.6] max-md:!text-[1rem]">
-                    Sou um desenvolvedor
-                    <span class="!bg-yellow-300 !px-1">fullstack</span> formado
-                    em Análise e Desenvolvimento de Sistemas pela
-                    <span class="!bg-yellow-300 !px-1">UNIPAR (2020)</span>.
-                    Desde 2021 desenvolvo aplicações modernas com foco na
-                    <span class="!bg-yellow-300 !px-1">stack JavaScript</span>,
-                    atuando do frontend ao backend com atenção a arquitetura,
-                    segurança e performance.
-                </p>
+                <i18n-t
+                    keypath="about.paragraph1"
+                    tag="p"
+                    class="!text-[1.1rem] !leading-[1.6] max-md:!text-[1rem]"
+                >
+                    <template #fullstack>
+                        <span class="!bg-yellow-300 !px-1">fullstack</span>
+                    </template>
+                    <template #unipar>
+                        <span class="!bg-yellow-300 !px-1">UNIPAR (2020)</span>
+                    </template>
+                    <template #js>
+                        <span class="!bg-yellow-300 !px-1">{{
+                            t("about.highlightStack")
+                        }}</span>
+                    </template>
+                </i18n-t>
 
                 <p class="!text-[1.1rem] !leading-[1.6] max-md:!text-[1rem]">
-                    Trabalho na construção de interfaces escaláveis e APIs
-                    robustas, aplicando boas práticas, testes automatizados e
-                    organização de código para garantir qualidade do
-                    desenvolvimento até a entrega.
+                    {{ t("about.paragraph2") }}
                 </p>
 
                 <p class="!mt-6 !text-[#444]">
-                    // Código limpo, arquitetura bem pensada e soluções prontas
-                    para escalar.
+                    {{ t("about.comment") }}
                 </p>
 
                 <div class="flex !gap-2 !mt-6 max-[480px]:flex-wrap">
@@ -130,26 +135,28 @@ type Tag = {
     icon?: string;
 };
 
+const { t } = useI18n();
+
 const isMobile = ref(false);
 
-const cards = [
+const cards = computed(() => [
     {
-        title: "ARQUITETURA & ESCALABILIDADE",
+        title: t("about.cards.arch"),
         icon: "i-lucide:layers",
         color: "yellow",
     },
-    { title: "BACKEND & APIs", icon: "i-lucide:server", color: "red" },
-    { title: "CLOUD & DEVOPS", icon: "i-lucide:cloud", color: "blue" },
+    { title: t("about.cards.backend"), icon: "i-lucide:server", color: "red" },
+    { title: t("about.cards.cloud"), icon: "i-lucide:cloud", color: "blue" },
     {
-        title: "TESTES & QUALIDADE",
+        title: t("about.cards.testing"),
         icon: "i-lucide:test-tube-2",
         color: "green",
     },
-];
+]);
 
 const tags = computed<Tag[]>(() => {
     if (isMobile.value) {
-        return cards.map((card) => ({
+        return cards.value.map((card) => ({
             label: card.title,
             color: card.color,
             icon: card.icon,

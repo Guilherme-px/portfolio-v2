@@ -24,13 +24,13 @@
                 <h2
                     class="max-w-3xl text-5xl md:text-6xl font-extrabold leading-tight"
                 >
-                    VAMOS
+                    {{ t("footer.cta1") }}
                     <span
                         class="bg-gradient-to-r from-emerald-400 to-blue-500 bg-clip-text text-transparent"
-                        >CRIAR</span
+                        >{{ t("footer.ctaAccent") }}</span
                     >
                     <br />
-                    ALGO INCRÍVEL?
+                    {{ t("footer.cta2") }}
                 </h2>
 
                 <div class="flex items-center justify-center gap-8">
@@ -77,7 +77,7 @@
                 <div
                     class="inline-block bg-yellow-400 text-black font-bold !px-4 !py-1 text-sm tracking-wide"
                 >
-                    FEITO COM ❤️ & NUXT
+                    {{ t("footer.madeWith") }}
                 </div>
             </div>
 
@@ -94,6 +94,8 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { useScrollTo } from "~/composables/useScrollTo";
+
+const { t } = useI18n();
 
 const { scrollTo } = useScrollTo();
 const config = useRuntimeConfig();
