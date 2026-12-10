@@ -18,7 +18,6 @@ export default defineNuxtConfig({
         "@nuxt/image",
         "@nuxtjs/seo",
         "@nuxtjs/i18n",
-        "nuxt-og-image"
     ],
     css: ["~/assets/css/main.css", "devicon/devicon.min.css"],
     ssr: true,
@@ -87,6 +86,12 @@ export default defineNuxtConfig({
                 `https://www.linkedin.com/in/${linkedinUsername}`,
                 githubUrl,
             ],
+        },
+    },
+
+    nitro: {
+        externals: {
+            inline: ["@unhead/vue", "unhead"],
         },
     },
 });
