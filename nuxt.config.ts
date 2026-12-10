@@ -18,6 +18,7 @@ export default defineNuxtConfig({
         "@nuxt/image",
         "@nuxtjs/seo",
         "@nuxtjs/i18n",
+        "nuxt-og-image"
     ],
     css: ["~/assets/css/main.css", "devicon/devicon.min.css"],
     ssr: true,
