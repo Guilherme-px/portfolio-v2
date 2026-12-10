@@ -17,7 +17,7 @@
                     <h2
                         class="!text-xl md:!text-2xl !font-black !tracking-[1px] !pl-2"
                     >
-                        {{ project?.title }}
+                        {{ projectTitle }}
                     </h2>
                     <UButton
                         icon="i-lucide-x"
@@ -66,7 +66,7 @@
                                     >
                                         {{
                                             item.description ||
-                                            "Sem descrição detalhada ainda."
+                                            t("modal.noDescription")
                                         }}
                                     </p>
                                 </div>
@@ -76,8 +76,8 @@
                                     class="!mt-5 flex flex-wrap !gap-2.5"
                                 >
                                     <span
-                                        v-for="(t, i) in item.tags"
-                                        :key="`${t}-${i}`"
+                                        v-for="(tag, i) in item.tags"
+                                        :key="`${tag}-${i}`"
                                         :class="
                                             getTagClassByProjectColor(
                                                 project?.color,
@@ -86,7 +86,7 @@
                                         "
                                         class="!border-2 !border-black !px-2.5 !py-1 !text-black !text-xs !tracking-[0.6px]"
                                     >
-                                        {{ t }}
+                                        {{ displayTag(tag) }}
                                     </span>
                                 </div>
                             </div>
@@ -112,7 +112,7 @@
                                                 size="xs"
                                                 class="absolute top-2 right-2 z-10 !border-2 !bg-white !border-black !rounded-none !font-bold !text-black hover:!bg-gray-300 !py-1 !px-1"
                                             >
-                                                Expandir
+                                                {{ t("modal.expand") }}
                                             </UButton>
                                             <div
                                                 :ref="
@@ -141,7 +141,7 @@
                                                 size="xs"
                                                 class="absolute top-2 right-2 z-10 !border-2 !bg-white !border-black !rounded-none !font-bold !text-black hover:!bg-gray-300 !py-1 !px-1"
                                             >
-                                                Expandir
+                                                {{ t("modal.expand") }}
                                             </UButton>
 
                                             <div
@@ -212,7 +212,7 @@
                                                 size="xs"
                                                 class="absolute top-2 right-2 z-10 !border-2 !bg-white !border-black !rounded-none !font-bold !text-black hover:!bg-gray-300 !py-1 !px-1"
                                             >
-                                                Expandir
+                                                {{ t("modal.expand") }}
                                             </UButton>
                                         </div>
                                     </template>
@@ -248,7 +248,7 @@
                                 icon="i-lucide-external-link"
                                 class="!w-fit !rounded-none !font-bold !tracking-[1px] !px-[1.2rem] !py-[0.6rem] !border-2 !border-black !transition-transform !duration-150 hover:!-translate-x-[2px] hover:!-translate-y-[2px] hover:![box-shadow:4px_4px_0_#000] !bg-[#3b82f6] !text-black"
                             >
-                                ACESSAR SITE
+                                {{ t("modal.visitSite") }}
                             </UButton>
 
                             <UButton
@@ -259,7 +259,7 @@
                                 icon="i-lucide-external-link"
                                 class="!w-fit !rounded-none !font-bold !tracking-[1px] !px-[1.2rem] !py-[0.6rem] !border-2 !border-black !transition-transform !duration-150 hover:!-translate-x-[2px] hover:!-translate-y-[2px] hover:![box-shadow:4px_4px_0_#000] !bg-[#ffd500de] !text-black"
                             >
-                                ACESSAR API
+                                {{ t("modal.visitApi") }}
                             </UButton>
 
                             <UButton
@@ -283,13 +283,13 @@
             >
                 <UButton
                     icon="i-lucide-x"
-                    aria-label="Fechar imagem"
+                    :aria-label="t('modal.closeImage')"
                     class="absolute top-4 right-4 !border-2 !bg-white !border-black !rounded-none !font-bold !text-black hover:!bg-gray-300"
                     @click.stop="lightboxImage = null"
                 />
                 <img
                     :src="lightboxImage"
-                    :alt="project?.title ?? 'Imagem do projeto'"
+                    :alt="projectTitle || t('modal.projectImage')"
                     class="max-w-full max-h-full w-auto h-auto object-contain select-none"
                     @click.stop
                 />
@@ -301,6 +301,8 @@
 <script setup lang="ts">
 import type { Project, ProjectGallery } from "@/utils/projectsList";
 import { getTagClassByProjectColor } from "@/utils/tagsColors";
+
+const { t, te } = useI18n();
 
 const props = defineProps<{
     modelValue: boolean;
@@ -317,42 +319,65 @@ const openModel = computed({
 });
 
 const project = computed(() => props.project);
+const projectTitle = computed(() =>
+    props.project ? t(`projects.${props.project.key}.title`) : "",
+);
 const hasGallery = computed(
     () => !!props.project?.gallery && props.project.gallery.length > 0,
 );
+
+const displayTag = (tag: string) =>
+    te(`tags.${tag}`) ? t(`tags.${tag}`) : tag;
 
 const swaggerContainer = ref<HTMLElement | null>(null);
 const mermaidContainer = ref<HTMLElement | null>(null);
 const lightboxImage = ref<string | null>(null);
 const isMermaidLoading = ref(false);
 
-const displayItems = computed<ProjectGallery[]>(() => {
-    if (props.project?.gallery && props.project.gallery.length > 0) {
-        return props.project.gallery.map((g) => ({
-            ...g,
-            demo: g.demo || props.project?.demo,
-            github: g.github || props.project?.github,
+type ProjectDisplayItem = ProjectGallery & {
+    title: string;
+    description: string;
+};
+
+const displayItems = computed<ProjectDisplayItem[]>(() => {
+    const p = props.project;
+    if (!p) return [];
+
+    if (p.gallery && p.gallery.length > 0) {
+        return p.gallery.map((g) => ({
+            key: g.key,
+            title: t(`projects.${p.key}.gallery.${g.key}.title`),
+            description: t(`projects.${p.key}.gallery.${g.key}.description`),
+            image: g.image,
+            youtubeId: g.youtubeId,
+            swaggerUrl: g.swaggerUrl,
+            mermaidCode: g.mermaidCode,
+            apiDemo: g.apiDemo,
+            tags: g.tags,
+            demo: g.demo || p.demo,
+            github: g.github || p.github,
         }));
     }
-    if (props.project) {
-        return [
-            {
-                title: props.project.title,
-                description: props.project.details || props.project.description,
-                image: props.project.image,
-                youtubeId: props.project.youtubeId,
-                tags: props.project.tags,
-                demo: props.project.demo,
-                github: props.project.github,
-            },
-        ];
-    }
-    return [];
+
+    const detailsKey = `projects.${p.key}.details`;
+    return [
+        {
+            key: p.key,
+            title: t(`projects.${p.key}.title`),
+            description: te(detailsKey)
+                ? t(detailsKey)
+                : t(`projects.${p.key}.description`),
+            image: p.image,
+            youtubeId: p.youtubeId,
+            tags: p.tags,
+            demo: p.demo,
+            github: p.github,
+        },
+    ];
 });
 
 function onLightboxKeydown(e: KeyboardEvent) {
     if (e.key === "Escape") {
-        // capture phase: impede que esse ESC feche o modal por baixo
         e.stopImmediatePropagation();
         lightboxImage.value = null;
     }

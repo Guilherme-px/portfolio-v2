@@ -8,8 +8,7 @@ import petClinixImg from "/imgs/petclinix.png";
 import petClinixAppointmentImg from "/imgs/petclinixAppointment.png";
 
 export type ProjectGallery = {
-    title: string;
-    description: string;
+    key: string;
     image?: string;
     youtubeId?: string;
     demo?: string;
@@ -21,9 +20,7 @@ export type ProjectGallery = {
 };
 
 export type Project = {
-    title: string;
-    description: string;
-    details?: string;
+    key: string;
     image: string;
     tags: string[];
     color: "yellow" | "red" | "blue" | "green";
@@ -35,9 +32,7 @@ export type Project = {
 
 export const projects: Project[] = [
     {
-        title: "SCHEDIFY",
-        description:
-            "Plataforma SaaS multi-tenant para gestão de estabelecimentos de estética.",
+        key: "schedify",
         image: schedifyLandingImg,
         tags: [
             "NODE",
@@ -53,9 +48,7 @@ export const projects: Project[] = [
         color: "yellow",
         gallery: [
             {
-                title: "Arquitetura do Sistema",
-                description:
-                    "O Schedify é dividido em 4 pilares. A landing page capta e cobra via Stripe. A API gerencia o banco de dados isolado (multi-tenant). O Admin gerencia e o Marketplace permite o agendamento pelo cliente final.",
+                key: "architecture",
                 image: schedifyLandingImg,
                 mermaidCode: `graph TD
                     subgraph Frontends
@@ -112,9 +105,7 @@ export const projects: Project[] = [
                 ],
             },
             {
-                title: "API & Documentação",
-                description:
-                    "Core do sistema construído com Clean Architecture e DDD. API REST Serverless (AWS Lambda via Express) responsável por gerenciar o banco MongoDB (Prisma ORM) multi-tenant. Conta com middlewares de segurança (Helmet, Rate Limiting), validações (Celebrate), upload de imagens (S3), envio de e-mails (SES), integração Google Maps e webhooks de pagamento do Stripe. Cobertura de testes unitários e de integração com Jest.",
+                key: "api",
                 swaggerUrl: "/swagger.json",
                 tags: [
                     "NODE",
@@ -132,9 +123,7 @@ export const projects: Project[] = [
                 ],
             },
             {
-                title: "Landing Page",
-                description:
-                    "Landing page focada em conversão, com seções de benefícios, planos e CTA. Integração de pagamento com Stripe e validações de formulário. Layout responsivo, otimizado para performance e SEO para melhor indexação.",
+                key: "landing",
                 image: schedifyLandingImg,
                 youtubeId: "https://www.youtube.com/watch?v=XmQWo_4kMJI",
                 tags: [
@@ -146,9 +135,7 @@ export const projects: Project[] = [
                 ],
             },
             {
-                title: "Painel Administrativo",
-                description:
-                    "Projeto B2B para gestão de agendamentos de serviços no ramo de estetica com cadastro de funcionarios, grupos de permissões, controle de caixa, comandas de serviços e gestão financeira, funcionalidades baseadas no tier do plano de assinatura via stripe.",
+                key: "admin",
                 image: schedifyB2b,
                 youtubeId: "https://www.youtube.com/watch?v=Xf1h8FSNoP4",
                 tags: [
@@ -164,9 +151,7 @@ export const projects: Project[] = [
                 ],
             },
             {
-                title: "Marketplace",
-                description:
-                    "Projeto B2C para que usuários possam agendar serviços com empresas próximas à sua localização, favoritar seus lugares preferidos, escolher dia e horário para agendamento e optar por realizar o pagamento de forma online ou presencial, conforme definido pelas empresas que utilizam o serviço.",
+                key: "marketplace",
                 image: schedifyB2c,
                 // youtubeId: "https://www.youtube.com/watch?v=XmQWo_4kMJI",
                 tags: [
@@ -186,9 +171,7 @@ export const projects: Project[] = [
         ],
     },
     {
-        title: "PETCLINIX",
-        description:
-            "Plataforma SaaS multi-tenant para gestão de clínicas veterinárias. Foco em arquitetura modular, DDD, Clean Architecture e CQRS.",
+        key: "petclinix",
         image: petClinixImg,
         tags: [
             "C#",
@@ -204,9 +187,7 @@ export const projects: Project[] = [
         color: "blue",
         gallery: [
             {
-                title: "Arquitetura do Sistema",
-                description:
-                    "Backend construído como um Monólito Modular usando Clean Architecture, DDD e CQRS. Os módulos (Identity, Billing, Pets, Catalog, Appointments) possuem regras de domínio e infraestrutura isoladas, comunicando-se de forma desacoplada. Inclui autenticação JWT com Refresh Tokens, RBAC, operações atômicas com Unit of Work, Idempotência de Webhooks, Concorrência Otimista (RowVersion), e integridade referencial inter-módulos. Tudo blindado por testes unitários e E2E (Testcontainers/Docker).",
+                key: "architecture",
                 mermaidCode: `graph TD
                 subgraph Frontends
                     LP[Landing Page Vue.js\nFuturo]
@@ -282,9 +263,7 @@ export const projects: Project[] = [
                 ],
             },
             {
-                title: "API & Documentação",
-                description:
-                    "API REST construída com .NET 10 e Entity Framework Core 9. Validação de domínio com FluentValidation, controle de multi-tenancy via ClinicId, e integração completa com Stripe (Checkout, Webhooks Idempotentes, Billing Portal). Segurança com JWT, Refresh Tokens e Rate Limiting. O deploy foi feito via Docker no Render, com migrations automáticas no startup.",
+                key: "api",
                 swaggerUrl: "/petClinixSwagger.json",
                 tags: [
                     ".NET 10",
@@ -302,9 +281,10 @@ export const projects: Project[] = [
                     "https://petclinix.onrender.com/swagger/v1/swagger.json",
             },
             {
-                title: "Painel Administrativo",
-                description:
-                    "Interface SPA para gestão de clínicas veterinárias (SaaS multi-tenant). Construída com Vue 3, TypeScript e Quasar UI. Implementa uma arquitetura em camadas (Domain, Application, Infrastructure) com Injeção de Dependência e inversão de controle no frontend. Possui gerenciamento de estado reativo com Pinia, interceptadores Axios para renovação transparente de tokens JWT, Router Guards para segurança de rotas, UI responsiva (Mobile First) e testes unitários com Vitest.",
+                key: "admin",
+                image: petClinixAppointmentImg,
+                github: "https://github.com/Guilherme-px/petClinix-Admin",
+                demo: "https://pet-clinix-admin.vercel.app/",
                 tags: [
                     "VUE 3",
                     "TYPESCRIPT",
@@ -318,18 +298,11 @@ export const projects: Project[] = [
                     "Cypress",
                     "FULLCALENDAR",
                 ],
-                image: petClinixAppointmentImg,
-                github: "https://github.com/Guilherme-px/petClinix-Admin",
-                demo: "https://pet-clinix-admin.vercel.app/",
             },
         ],
     },
     {
-        title: "CONVERSOR DE TEXTO",
-        description:
-            "Conversor de texto para transformar conteúdos em diferentes formatos e facilitar tarefas do dia a dia.",
-        details:
-            "Ferramenta para converter e padronizar textos (cases, slug, limpeza e formatação). UI simples e rápida, com ações de copiar e feedback visual. Cobertura com testes unitários, e2e e pipeline de CI/CD.",
+        key: "textConvert",
         image: textConvertImg,
         tags: ["VUE", "VITEST", "TAILWINDCSS", "CYPRESS", "CI/CD"],
         color: "green",
@@ -337,27 +310,19 @@ export const projects: Project[] = [
         demo: "https://vue-text-convert.vercel.app/",
     },
     {
-        title: "CAFÉ AUBE — LANDING PAGE",
-        description:
-            "Landing page de uma cafeteria fictícia de Montréal com 100% de cobertura de testes.",
-        details:
-            "Landing page SSG com Nuxt 4 e Nuxt UI: carrossel com autoplay e swipe, animações de reveal, fuso horário real de Montréal calculado no cliente e scrollspy. Todo o conteúdo vive em um único arquivo de configuração, e cada componente tem testes com Vitest em dois projetos (unit e nuxt), com thresholds de 100% de cobertura forçando qualquer código novo a nascer testado.",
+        key: "coffeeAube",
         image: coffeePageImg,
         tags: ["NUXT", "TYPESCRIPT", "NUXT-UI", "VITEST", "NUXTJS-SEO"],
         color: "yellow",
         github: "https://github.com/Guilherme-px/coffee-page-v2",
         demo: "https://aube-coffee.vercel.app/",
     },
-    {
-        title: "LANDING PAGE",
-        description:
-            "Projeto pessoal desenvolvido para praticar Vue.js 3. Trata-se de uma landing page para divulgação de uma hamburgueria, com seção de localização e cardápio com preços.",
-        details:
-            "Landing page em Vue 3 com foco em layout, responsividade e organização de seções. Inclui cardápio com preços e informações de localização.",
-        image: burgPageImg,
-        tags: ["VUE", "CSS"],
-        color: "red",
-        github: "https://github.com/Guilherme-px/burguer-page",
-        demo: "https://guilherme-px.github.io/burg/",
-    },
+    // {
+    //     key: "burgerPage",
+    //     image: burgPageImg,
+    //     tags: ["VUE", "CSS"],
+    //     color: "red",
+    //     github: "https://github.com/Guilherme-px/burguer-page",
+    //     demo: "https://guilherme-px.github.io/burg/",
+    // },
 ];

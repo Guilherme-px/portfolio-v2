@@ -8,7 +8,7 @@
                 <div
                     class="title-my !font-black !tracking-[3px] !leading-[0.95] !text-[#111]"
                 >
-                    Meus
+                    {{ t("projects.titleTop") }}
                 </div>
 
                 <div class="relative inline-flex items-end !gap-5 !mt-2">
@@ -19,12 +19,12 @@
                             class="title-works__stroke absolute inset-0 pointer-events-none"
                             aria-hidden="true"
                         >
-                            Projetos
+                            {{ t("projects.titleAccent") }}
                         </span>
                         <span
                             class="relative !text-transparent !bg-clip-text !bg-gradient-to-r !from-[#ff3b3b] !to-[#ffb020]"
                         >
-                            Projetos
+                            {{ t("projects.titleAccent") }}
                         </span>
                         <span
                             class="absolute left-0 top-[calc(100%+0.18em)] w-full !h-1 !bg-black"
@@ -43,7 +43,7 @@
         >
             <article
                 v-for="p in projects"
-                :key="p.title"
+                :key="p.key"
                 class="relative w-full !max-w-[420px] justify-self-center self-start"
             >
                 <div
@@ -67,7 +67,7 @@
                     <div class="!pt-5 !px-5">
                         <NuxtImg
                             :src="p.image"
-                            :alt="p.title"
+                            :alt="t(`projects.${p.key}.title`)"
                             class="block w-full h-auto !border-[3px] !border-black !bg-white transition-[filter,transform] duration-200 md:!grayscale md:group-hover:!grayscale-0 md:group-hover:contrast-[1.05] md:group-hover:scale-[1.01]"
                             loading="lazy"
                             sizes="xs:100vw md:420px"
@@ -81,7 +81,7 @@
                             <h3
                                 class="min-w-0 !text-[1.4rem] !font-black !tracking-[1px]"
                             >
-                                {{ p.title }}
+                                {{ t(`projects.${p.key}.title`) }}
                             </h3>
                         </div>
 
@@ -90,17 +90,17 @@
                         >
                             <span class="!w-1 h-full !bg-[#f97316]"></span>
                             <p class="!m-0 !leading-[1.6] !text-[#222]">
-                                {{ p.description }}
+                                {{ t(`projects.${p.key}.description`) }}
                             </p>
                         </div>
 
                         <div class="!mt-5 flex flex-wrap !gap-2.5">
                             <span
-                                v-for="t in p.tags"
-                                :key="t"
+                                v-for="tag in p.tags"
+                                :key="tag"
                                 class="!border-2 !border-black !bg-white !px-2.5 !py-1 !font-black !text-xs !tracking-[0.6px]"
                             >
-                                {{ t }}
+                                {{ displayTag(tag) }}
                             </span>
                         </div>
                     </div>
@@ -114,7 +114,13 @@
 
 <script setup lang="ts">
 import { projects } from "@/utils/projectsList";
+import type { Project } from "@/utils/projectsList";
 import ProjectModal from "@/components/ProjectModal.vue";
+
+const { t, te } = useI18n();
+
+const displayTag = (tag: string) => 
+    te(`tags.${tag}`) ? t(`tags.${tag}`) : tag;
 
 const isProjectOpen = ref(false);
 const selectedProject = ref<Project | null>(null);
