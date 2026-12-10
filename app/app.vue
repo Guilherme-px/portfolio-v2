@@ -7,10 +7,15 @@
 
 <script setup lang="ts">
 import { Analytics } from "@vercel/analytics/nuxt";
+
+const { t } = useI18n();
+
 const config = useRuntimeConfig();
 
+const i18nHead = useLocaleHead({ lang: true, dir: true, seo: true });
+useHead(() => i18nHead.value);
+
 useHead({
-    htmlAttrs: { lang: "pt-BR" },
     meta: [
         { name: "author", content: "Guilherme Augusto" },
         {
@@ -20,11 +25,10 @@ useHead({
     ],
 });
 
-const title = "Guilherme Augusto — Fullstack Developer";
-const description =
-    "Portfólio com projetos em Nuxt/Vue, TypeScript e foco em performance, UI e DX.";
+const title = () => t("meta.title");
+const description = () => t("meta.description");
 
-const siteUrl = String(config.public.siteUrl ?? "");
+const siteUrl = String(config.public.siteUrl ?? "").replace(/\/+$/, "");
 
 useSeoMeta({
     title,
@@ -32,12 +36,10 @@ useSeoMeta({
     ogTitle: title,
     ogDescription: description,
     ogType: "website",
-    ogUrl: siteUrl || undefined,
+    ogUrl: () => i18nHead.value.link?.find((l) => l.rel === "canonical")?.href,
     ogImage: siteUrl ? `${siteUrl}/og.png` : "/og.png",
-    twitterCard: "summary_large_image",
-    twitterTitle: title,
-    twitterDescription: description,
-    twitterImage: siteUrl ? `${siteUrl}/og.png` : "/og.png",
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
 });
 </script>
 
