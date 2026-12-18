@@ -94,4 +94,8 @@ export default defineNuxtConfig({
             inline: ["vue-router"],
         },
     },
+
+    future: {
+        compatibilityVersion: 5,
+    },
 });
