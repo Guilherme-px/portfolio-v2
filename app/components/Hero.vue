@@ -122,12 +122,15 @@
 <script setup lang="ts">
 import { useScrollTo } from "~/composables/useScrollTo";
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 
 const { scrollTo } = useScrollTo();
 
 const downloadCv = () => {
-    const url = "/cv/Guilherme-augusto.pdf";
+    const url =
+        locale.value === "en"
+            ? "/cv/en/Guilherme-augusto.pdf"
+            : "/cv/Guilherme-augusto.pdf";
     const a = document.createElement("a");
     a.href = url;
     a.download = "Guilherme-augusto.pdf";
